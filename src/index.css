@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#07030f;
+  --surface:#120a24;
+  --surface-2:#1b1036;
+  --line:rgba(255,255,255,.12);
+  --text:#fff7ff;
+  --muted:#cbbfd9;
+  --purple:#7c3aed;
+  --blue:#2563eb;
+  --pink:#ec4899;
+  --orange:#fb923c;
+  --lime:#a3e635;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,-apple-system,Segoe UI,sans-serif}
+h1,h2,h3,.display{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.03em}
+::selection{background:#ec4899;color:white}
+.gradient-text{background:linear-gradient(92deg,#c084fc 0%,#60a5fa 32%,#f472b6 65%,#fb923c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-glow{background:radial-gradient(circle at 18% 18%,rgba(124,58,237,.62),transparent 34%),radial-gradient(circle at 84% 24%,rgba(236,72,153,.48),transparent 36%),radial-gradient(circle at 62% 82%,rgba(37,99,235,.48),transparent 38%),radial-gradient(circle at 28% 88%,rgba(251,146,60,.32),transparent 32%)}
+.card-glow{box-shadow:0 18px 55px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12)}
+.chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+input,select,textarea{color:#fff}
+input::placeholder,textarea::placeholder{color:#9d90b2}
+select option{color:#17102a;background:white}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee{animation:marquee 22s linear infinite}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.55}}
+.pulse-dot{animation:pulseDot 1.4s ease-in-out infinite}
