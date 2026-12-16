@@ -52,6 +52,94 @@ async function api(action:string, args:Record<string,unknown>){
   return json.data;
 }
 
+// ---------- OUR WORKS ----------
+type Work = { service:string; title:string; type:string; views:string; duration:string; gradient:string; emoji:string; result:string; videoUrl?:string };
+// YOUTUBE: https://www.youtube.com/shorts/XXXX -> https://www.youtube.com/embed/XXXX (iframe chalta hai)
+// INSTAGRAM: videoUrl me ORIGINAL link rakho https://www.instagram.com/reel/XXXX/ (iframe BLOCK hota hai, isliye card click par Instagram khulega)
+const works: Work[] = [
+  { service:"Instagram Reels Editing", title:"Instagram Reel - Work 1", type:"Instagram Reel", views:"Watch on Instagram", duration:"Reel", gradient:"from-fuchsia-500 via-pink-500 to-orange-400", emoji:"📸", result:"Real Work", videoUrl:"https://www.instagram.com/reel/DgHGsI4ofKg/" },
+  { service:"YouTube Video Editing", title:"YouTube Short - Work 1", type:"YouTube Shorts", views:"Watch on YouTube", duration:"Short", gradient:"from-red-500 via-rose-500 to-orange-400", emoji:"▶️", result:"Real Work", videoUrl:"https://www.youtube.com/embed/hGb20fxmmnE" },
+  { service:"YouTube Video Editing", title:"YouTube Short - Work 2", type:"YouTube Shorts", views:"Watch on YouTube", duration:"Short", gradient:"from-red-500 via-rose-500 to-orange-400", emoji:"▶️", result:"Real Work", videoUrl:"https://www.youtube.com/embed/nJIQXQNqkzg" },
+  { service:"Instagram Reels Editing", title:"Cafe Launch Teaser Reel", type:"Trending Reel", views:"2.4M views", duration:"0:32", gradient:"from-fuchsia-500 via-pink-500 to-orange-400", emoji:"☕", result:"+180% Followers" },
+  { service:"Instagram Reels Editing", title:"Fashion Brand Transition Reel", type:"Transitions & Effects", views:"1.1M views", duration:"0:28", gradient:"from-pink-500 via-rose-500 to-red-400", emoji:"👗", result:"Viral in 48 hrs" },
+  { service:"Instagram Reels Editing", title:"Gym Transformation Reel", type:"Cinematic Reel", views:"890K views", duration:"0:40", gradient:"from-orange-400 via-amber-500 to-yellow-400", emoji:"💪", result:"1200+ Leads" },
+  { service:"YouTube Video Editing", title:"Tech Review - Long Form", type:"Long-form Video", views:"540K views", duration:"12:45", gradient:"from-red-500 via-rose-500 to-orange-400", emoji:"📱", result:"Watch-time +65%" },
+  { service:"YouTube Video Editing", title:"Travel Vlog - Manali", type:"Vlog", views:"320K views", duration:"14:20", gradient:"from-sky-400 via-blue-500 to-indigo-500", emoji:"🏔️", result:"50K New Subs" },
+  { service:"YouTube Video Editing", title:"Study Tips - Educational", type:"Educational Video", views:"210K views", duration:"9:15", gradient:"from-emerald-400 via-teal-500 to-cyan-500", emoji:"📚", result:"Top 10 Trending" },
+  { service:"Cinematic Video Editing", title:"Wedding Film - Aarav & Meera", type:"Wedding Film", views:"180K views", duration:"4:30", gradient:"from-violet-500 via-purple-500 to-blue-500", emoji:"💍", result:"Client Cried!" },
+  { service:"Cinematic Video Editing", title:"Brand Promo - Jewellery", type:"Promotional Video", views:"950K views", duration:"1:10", gradient:"from-amber-400 via-yellow-500 to-orange-500", emoji:"💎", result:"Sales 3x" },
+  { service:"Cinematic Video Editing", title:"Short Story - Rainy Night", type:"Cinematic Storytelling", views:"410K views", duration:"3:20", gradient:"from-slate-600 via-gray-700 to-zinc-800", emoji:"🌧️", result:"Film Fest Selected" },
+  { service:"AI Video Editing", title:"AI Story - Sapwa Comedy", type:"AI Animation", views:"1.8M views", duration:"0:45", gradient:"from-cyan-400 via-blue-500 to-violet-500", emoji:"🐍", result:"2M+ Views" },
+  { service:"AI Video Editing", title:"Product to Video - Skincare", type:"Image-to-Video", views:"670K views", duration:"0:30", gradient:"from-pink-400 via-fuchsia-500 to-purple-500", emoji:"🧴", result:"ROAS 5.2x" },
+  { service:"AI Video Editing", title:"AI Devotional Story", type:"AI Storytelling", views:"920K views", duration:"1:05", gradient:"from-yellow-400 via-orange-500 to-red-500", emoji:"🙏", result:"Shared 40K times" },
+  { service:"Motion Graphics & Effects", title:"Podcast Intro Animation", type:"Text Animation", views:"300K views", duration:"0:15", gradient:"from-lime-400 via-green-500 to-emerald-500", emoji:"🎙️", result:"Brand Recall +90%" },
+  { service:"Motion Graphics & Effects", title:"Green Screen - News Style", type:"Green Screen Editing", views:"250K views", duration:"2:10", gradient:"from-blue-400 via-indigo-500 to-purple-500", emoji:"🎬", result:"Pro Studio Look" },
+  { service:"Motion Graphics & Effects", title:"Music Video VFX", type:"Visual Effects", views:"780K views", duration:"3:05", gradient:"from-purple-500 via-pink-500 to-red-500", emoji:"🎵", result:"Trending #12" },
+  { service:"Wedding Shoot", title:"Haldi + Sangeet Highlight", type:"Wedding Highlight", views:"150K views", duration:"2:45", gradient:"from-yellow-400 via-amber-500 to-orange-500", emoji:"💛", result:"Family Loved It" },
+  { service:"Wedding Shoot", title:"Full Wedding Film", type:"Full Coverage", views:"95K views", duration:"18:00", gradient:"from-rose-400 via-pink-500 to-red-500", emoji:"👰", result:"Cinematic Memory" },
+  { service:"Wedding Shoot", title:"Reception Teaser Reel", type:"Teaser Reel", views:"480K views", duration:"0:35", gradient:"from-fuchsia-400 via-purple-500 to-indigo-500", emoji:"✨", result:"Viral Reel" },
+  { service:"Pre Wedding Shoot", title:"Couple Story - Beach", type:"Couple Story Film", views:"620K views", duration:"3:40", gradient:"from-cyan-300 via-sky-400 to-blue-500", emoji:"🏖️", result:"1M+ Impressions" },
+  { service:"Pre Wedding Shoot", title:"Pre-Wedding Teaser", type:"Cinematic Teaser", views:"890K views", duration:"0:40", gradient:"from-rose-300 via-pink-400 to-purple-500", emoji:"❤️", result:"Save-the-Date Hit" },
+  { service:"Pre Wedding Shoot", title:"Location Shoot - Udaipur", type:"Location Shoot", views:"340K views", duration:"2:20", gradient:"from-teal-400 via-emerald-500 to-green-500", emoji:"🏰", result:"Dreamy Shots" },
+  { service:"Baby Shower Shoot", title:"Baby Shower Highlight", type:"Celebration Film", views:"210K views", duration:"2:15", gradient:"from-pink-300 via-rose-400 to-fuchsia-500", emoji:"👶", result:"Cutest Moments" },
+  { service:"Baby Shower Shoot", title:"Mom-to-be Cinematic Reel", type:"Highlight Reel", views:"560K views", duration:"0:38", gradient:"from-amber-300 via-orange-400 to-pink-400", emoji:"🎀", result:"Family Favourite" },
+  { service:"Baby Shower Shoot", title:"Family Celebration Film", type:"Family Film", views:"130K views", duration:"4:10", gradient:"from-violet-300 via-purple-400 to-pink-400", emoji:"🎉", result:"Lifetime Memory" },
+];
+function WorksSection(){
+  const [filter, setFilter] = useState("All");
+  const filters = ["All", ...services.map((x:any)=>x.name)];
+  const list = filter==="All" ? works : works.filter(w=>w.service===filter);
+  return (
+    <section id="works" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div><h2 className="display text-4xl font-bold sm:text-5xl">Our <span className="gradient-text">Works</span></h2><p className="mt-2 max-w-2xl text-white/70">Har service ka real kaam dekho - Reels se lekar Wedding Films tak. Jo style pasand aaye, wahi style aapke video me bana denge.</p></div>
+        <a href="#contact" className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold">Want Same Style? →</a>
+      </div>
+      <div className="mt-6 flex flex-wrap gap-2">
+        {filters.map(f=>(
+          <button key={f} onClick={()=>setFilter(f)} className={filter===f ? "rounded-full bg-gradient-to-r from-violet-600 to-pink-500 px-4 py-2 text-sm font-bold" : "rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/80"}>{f==="All" ? "All Works" : f.replace(" Editing","").replace(" Shoot"," Shoot")}</button>
+        ))}
+      </div>
+      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((w,i)=>(
+          <article key={i} className="group overflow-hidden rounded-[24px] border border-white/10 bg-[#120a24] card-glow">
+            {w.videoUrl && w.videoUrl.includes("instagram.com") ? (
+              <a href={w.videoUrl} target="_blank" rel="noreferrer" className={"relative flex h-64 flex-col items-center justify-center gap-3 bg-gradient-to-br "+w.gradient}>
+                <span className="text-6xl">📸</span>
+                <span className="rounded-full bg-black/60 px-4 py-2 text-sm font-bold">▶ View Reel on Instagram</span>
+                <span className="text-xs text-white/80">Click karke Instagram par dekho</span>
+                <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-bold backdrop-blur">{w.type} • REAL VIDEO</span>
+              </a>
+            ) : w.videoUrl ? (
+              <div className="relative h-64 overflow-hidden bg-black">
+                <iframe src={w.videoUrl} title={w.title} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+                <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-bold backdrop-blur">{w.type} • REAL VIDEO</span>
+              </div>
+            ) : (
+            <div className={"relative flex h-48 items-center justify-center bg-gradient-to-br "+w.gradient}>
+              <span className="text-6xl drop-shadow-lg transition group-hover:scale-110">{w.emoji}</span>
+              <span className="absolute left-3 top-3 rounded-full bg-black/50 px-3 py-1 text-xs font-bold backdrop-blur">{w.type}</span>
+              <span className="absolute bottom-3 right-3 rounded-full bg-black/60 px-2 py-1 text-xs font-bold">▶ {w.duration}</span>
+              <span className="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-lg text-black shadow-lg">▶</span>
+            </div>
+            )}
+            <div className="p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-fuchsia-300">{w.service}</p>
+              <h3 className="mt-1 text-lg font-bold leading-snug">{w.title}</h3>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs"><span className="rounded-full bg-white/10 px-2 py-1">👁 {w.views}</span><span className="rounded-full bg-lime-400/20 px-2 py-1 font-bold text-lime-300">🏆 {w.result}</span></div>
+              <div className="mt-4 flex gap-2">
+                <a href={"https://wa.me/"+OWNER_WHATSAPP+"?text="+encodeURIComponent("Hello! Mujhe '"+w.title+"' jaisa "+w.service+" chahiye.")} target="_blank" rel="noreferrer" className="flex-1 rounded-full bg-gradient-to-r from-violet-600 to-pink-500 py-2.5 text-center text-sm font-bold">Get Same Style</a>
+                <a href="#contact" className="rounded-full border border-white/20 px-4 py-2.5 text-sm font-bold">Enquire</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p className="mt-4 text-center text-sm text-white/50">⚠️ Note: Upar wale thumbnails sample hain. Apne real videos lagane ke liye App.tsx me <b>works</b> array me apna YouTube / Instagram link daal sakte ho - batana to main video embed bhi kar dunga.</p>
+    </section>
+  );
+}
+
 export default function App(){
   const [service, setService] = useState("Instagram Reels Editing");
   const [name, setName] = useState("");
@@ -150,7 +238,7 @@ export default function App(){
         </section>
 
         {/* WHY + PROCESS */}
-        <section id="why" className="mx-auto max-w-7xl px-4 py-10 sm:px-6"><div className="grid gap-5 lg:grid-cols-[1.1fr_.9fr]"><div className="rounded-[28px] border border-white/10 bg-[var(--surface)] p-6 sm:p-8"><h2 className="display text-3xl font-bold sm:text-4xl">Why Choose Us</h2><div className="mt-6 space-y-4">{why.map(w=>{const I=w.icon; return <div key={w.title} className="flex gap-4"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10"><I size={20}/></span><div><h3 className="font-bold">{w.title}</h3><p className="mt-1 text-sm leading-relaxed text-white/70 [overflow-wrap:anywhere]">{w.text}</p></div></div>})}</div></div>
+        <WorksSection/><section id="why" className="mx-auto max-w-7xl px-4 py-10 sm:px-6"><div className="grid gap-5 lg:grid-cols-[1.1fr_.9fr]"><div className="rounded-[28px] border border-white/10 bg-[var(--surface)] p-6 sm:p-8"><h2 className="display text-3xl font-bold sm:text-4xl">Why Choose Us</h2><div className="mt-6 space-y-4">{why.map(w=>{const I=w.icon; return <div key={w.title} className="flex gap-4"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10"><I size={20}/></span><div><h3 className="font-bold">{w.title}</h3><p className="mt-1 text-sm leading-relaxed text-white/70 [overflow-wrap:anywhere]">{w.text}</p></div></div>})}</div></div>
           <div id="process" className="rounded-[28px] bg-gradient-to-br from-violet-600 via-fuchsia-600 to-orange-500 p-6 sm:p-8"><h2 className="display text-3xl font-bold">How It Works</h2><p className="mt-2 text-sm text-white/85">Simple, fast aur stress-free.</p><div className="mt-6 space-y-5">{steps.map(s=>(<div key={s.n} className="flex gap-4"><span className="display text-2xl font-bold text-white/50">{s.n}</span><div><h3 className="font-bold">{s.title}</h3><p className="mt-1 text-sm leading-relaxed text-white/85 [overflow-wrap:anywhere]">{s.text}</p></div></div>))}</div><a href="#contact" className="mt-7 block rounded-full bg-black/85 py-3 text-center font-bold">Start Your Project →</a></div></div></section>
 
         {/* PRICING */}
